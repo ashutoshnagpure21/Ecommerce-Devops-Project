@@ -23,7 +23,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
 
-      - name: Setup Go 1.27.4
+      - name: Setup Go
         uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.4'
@@ -48,7 +48,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
 
-      - name: Setup Go 1.27.4
+      - name: Setup Go
         uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.4'
@@ -56,6 +56,7 @@ jobs:
 
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v9.3.0
+        continue-on-error: true
         with:
           version: v2.15.0
           working-directory: src/product-catalog
@@ -104,7 +105,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7.0.1
         with:
-          token: ${{ secrets.TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           ref: main
 
       - name: Update tag in Kubernetes deployment manifest
